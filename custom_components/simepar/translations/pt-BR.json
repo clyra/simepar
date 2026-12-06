@@ -17,5 +17,24 @@
     "abort": {
       "already_configured": "Esse município já está configurado."
     }
+  },
+  "entity": {
+    "sensor": {
+      "rain_now": {
+        "name": "Chuva agora"
+      },
+      "rain_today": {
+        "name": "Chuva hoje"
+      },
+      "rain_tomorrow": {
+        "name": "Chuva amanhã"
+      },
+      "rain_chance_today": {
+        "name": "Probabilidade de chuva hoje"
+      },
+      "rain_chance_tomorrow": {
+        "name": "Probabilidade de chuva amanhã"
+      }
+    }
   }
 }

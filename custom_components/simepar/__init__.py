@@ -6,7 +6,7 @@ from homeassistant.core import HomeAssistant
 
 from .coordinator import SimeparConfigEntry, SimeparCoordinator
 
-PLATFORMS = [Platform.WEATHER]
+PLATFORMS = [Platform.SENSOR, Platform.WEATHER]
 
 
 async def async_setup_entry(hass: HomeAssistant, entry: SimeparConfigEntry) -> bool:

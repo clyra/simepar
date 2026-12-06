@@ -70,6 +70,18 @@ def _condition(icon: str | None, text: str | None) -> str | None:
     return None
 
 
+def device_info(entry: SimeparConfigEntry) -> DeviceInfo:
+    """Dispositivo (serviço) que agrupa as entidades de um município."""
+    citycode = entry.data[CONF_CITYCODE]
+    return DeviceInfo(
+        identifiers={(DOMAIN, citycode)},
+        name=entry.data.get(CONF_NAME, entry.title),
+        manufacturer="SIMEPAR",
+        entry_type=DeviceEntryType.SERVICE,
+        configuration_url=f"https://www.simepar.br/simepar/forecast_by_counties/{citycode}",
+    )
+
+
 def _iso(timestamp: int) -> str:
     return dt_util.utc_from_timestamp(timestamp).isoformat()
 
@@ -91,15 +103,8 @@ class SimeparWeather(SingleCoordinatorWeatherEntity[SimeparCoordinator]):
 
     def __init__(self, coordinator: SimeparCoordinator, entry: SimeparConfigEntry) -> None:
         super().__init__(coordinator)
-        citycode = entry.data[CONF_CITYCODE]
-        self._attr_unique_id = citycode
-        self._attr_device_info = DeviceInfo(
-            identifiers={(DOMAIN, citycode)},
-            name=entry.data.get(CONF_NAME, entry.title),
-            manufacturer="SIMEPAR",
-            entry_type=DeviceEntryType.SERVICE,
-            configuration_url=f"https://www.simepar.br/simepar/forecast_by_counties/{citycode}",
-        )
+        self._attr_unique_id = entry.data[CONF_CITYCODE]
+        self._attr_device_info = device_info(entry)
 
     # ---- dados de apoio -------------------------------------------------
 

@@ -17,5 +17,24 @@
     "abort": {
       "already_configured": "This city is already configured."
     }
+  },
+  "entity": {
+    "sensor": {
+      "rain_now": {
+        "name": "Rain now"
+      },
+      "rain_today": {
+        "name": "Rain today"
+      },
+      "rain_tomorrow": {
+        "name": "Rain tomorrow"
+      },
+      "rain_chance_today": {
+        "name": "Chance of rain today"
+      },
+      "rain_chance_tomorrow": {
+        "name": "Chance of rain tomorrow"
+      }
+    }
   }
 }
