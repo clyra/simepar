@@ -1,0 +1,21 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Simepar",
+        "description": "Enter the city's IBGE code (the number at the end of the forecast URL on the SIMEPAR site, e.g. 4106902 for Curitiba).",
+        "data": {
+          "citycode": "City code",
+          "name": "Name"
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "Could not get the SIMEPAR forecast for this city.",
+      "invalid_citycode": "The city code must contain only digits."
+    },
+    "abort": {
+      "already_configured": "This city is already configured."
+    }
+  }
+}

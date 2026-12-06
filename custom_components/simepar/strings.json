@@ -1,0 +1,21 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Simepar",
+        "description": "Informe o código IBGE do município (o número no fim da URL da previsão no site do SIMEPAR, ex.: 4106902 para Curitiba).",
+        "data": {
+          "citycode": "Código do município",
+          "name": "Nome"
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "Não foi possível obter a previsão do SIMEPAR para esse município.",
+      "invalid_citycode": "O código do município deve conter apenas números."
+    },
+    "abort": {
+      "already_configured": "Esse município já está configurado."
+    }
+  }
+}
